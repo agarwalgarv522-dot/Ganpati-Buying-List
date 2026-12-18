@@ -30,3 +30,4 @@ A phone-first, single-page purchase planner. No build, account, server database 
 Records and JPEG photos (maximum 960 pixels on the longest edge, quality 0.75) stay in IndexedDB on this device. There is no cloud sync. Clearing site data, private browsing or browser eviction may erase the list. Where estimates are available, a warning appears at 80% quota usage or below 10 MiB free. Photo backups can be large and need extra memory. Back up before changing devices, browsers, domains or repository names.
 
 For local testing run `python3 -m http.server 8000` in the extracted directory and open http://localhost:8000/. For updates, increment the version suffix in sw.js and commit all changed files. Open online, close all app windows and tabs, then reopen to activate the new cache.
+Version 1.0
