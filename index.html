@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#074b40"><title>Buying list · Ganpati Cloth Store</title>
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="192.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4-13 13-5 1zM14 6l4 4"/></symbol>
+</defs></svg>
+<header><div class="wrap row"><img src="icon.svg" width="40" alt=""><strong>Ganpati Cloth Store</strong><span class="grow"></span>
+<button id="backup" aria-label="Backup and restore"><svg><use href="#db"/></svg><span>Backup</span></button>
+<button id="export" aria-label="Share and export"><svg><use href="#share"/></svg><span>Share</span></button></div></header>
+<main class="wrap">
+<div class="row"><h1>Buying list</h1><span class="grow"></span><small id="offline" role="status">Preparing offline…</small></div>
+<div id="warning" role="alert" hidden></div>
+<section class="hero">
+<svg class="cloth" viewBox="0 0 260 154" aria-hidden="true">
+<defs>
+<pattern id="weave" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M6 1l5 5-5 5-5-5Z" fill="none" stroke="white" opacity=".56"/><circle cx="6" cy="6" r="1" fill="white"/></pattern>
+<pattern id="stripe" width="9" height="9" patternUnits="userSpaceOnUse"><path stroke="#fff6d7" stroke-width="3" d="M2 0v9"/></pattern>
+<g id="bolt"><path fill="currentColor" d="M10 0H156q-9 10 0 20H10C-4 20-4 0 10 0"/><path fill="#fff6dd" d="M12 5h141v10H12Q1 10 12 5"/><path stroke="#554132" opacity=".4" d="M14 10h138"/><path fill="currentColor" d="M10 0l61-29h146L156 0Z"/><path fill="#102727" opacity=".23" d="M156 0l61-29v20l-61 29q-9-10 0-20"/></g>
+</defs>
+<ellipse cx="135" cy="130" rx="118" ry="13" fill="#003229" opacity=".5"/>
+<g transform="translate(24 109) rotate(3)"><use href="#bolt" color="#d97853"/><path fill="url(#stripe)" d="M21 0h27v20H21z"/></g>
+<g transform="translate(13 94) rotate(-2)"><use href="#bolt" color="#7ec5b3"/><path fill="url(#weave)" d="M65 0h74v20H65z"/></g>
+<g transform="translate(30 65) rotate(2)"><use href="#bolt" color="#ffca61"/><path fill="url(#weave)" transform="skewX(-64.5)" d="M10-29h146V0H10z"/><path fill="#eb9d34" d="M38 0h66L90 77H24Z"/><path fill="url(#weave)" transform="skewX(-10)" d="M38 0h66v77H38z"/><path stroke="#fff1bd" stroke-width="5" d="M26 65h66m-67 7h66"/><path stroke="#ffc354" stroke-width="7" stroke-dasharray="3 3" d="M24 80h66"/></g>
+</svg>
+<div>Estimated total</div><b id="total">₹0</b><div id="counts">0 items</div></section>
+<div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="query" placeholder="Search items, suppliers or notes" aria-label="Search list"></div>
+<nav id="tabs" aria-label="Status"></nav>
+<div class="row filters"><select id="category" aria-label="Category"></select><select id="sort" aria-label="Sort by"><option>Newest</option><option>Highest total</option><option>Supplier</option></select></div>
+<div class="row" id="result" hidden><strong id="subtotal"></strong><button id="reset">Clear filters</button></div>
+<div id="items"></div>
+</main>
+<footer><div class="wrap"><button class="primary" id="add" disabled><svg><use href="#plus"/></svg>Add item</button></div></footer>
+<dialog id="editor"><form id="form">
+<div class="row"><h2 id="heading">Add item</h2><button type="button" data-close aria-label="Close"><svg><use href="#close"/></svg></button></div>
+<label>Item name / fabric<input id="item" required maxlength="120" placeholder="e.g. Cotton shirting"></label>
+<div class="pair"><label>Category<select id="cat"></select></label><label>Status<select id="status"></select></label></div>
+<label>Supplier / mill (optional)<input id="supplier" list="mills" maxlength="150" placeholder="Supplier name"><datalist id="mills"></datalist></label>
+<div class="pair"><label>Quantity<input id="qty" type="number" inputmode="decimal" min=".001" step=".001" max="1000000" required placeholder="0"></label><label>Unit<select id="unit"><option>Meters</option><option>Pieces</option><option>Bundles</option></select></label></div>
+<div class="pair"><label>Rate per unit (₹)<input id="rate" type="number" inputmode="decimal" min="0" step=".01" max="10000000" required placeholder="0.00"></label><label>Line total<output id="line">₹0</output></label></div>
+<label>Notes<textarea id="notes" maxlength="2000" placeholder="Colour, GSM, design code, festival…"></textarea></label>
+<div class="row"><button type="button" id="cameraBtn">Camera</button><button type="button" id="galleryBtn">Gallery</button><button type="button" id="remove" hidden>Remove</button></div>
+<input hidden type="file" accept="image/*" capture="environment" id="camera"><input hidden type="file" accept="image/*" id="gallery">
+<img id="preview" alt="Preview" hidden>
+<p class="error" role="alert"></p>
+<div class="row actions"><button type="button" id="delete">Delete</button><button class="primary grow" id="save">Save item</button></div>
+</form></dialog>
+<dialog id="storage"><div class="row"><h2>Backup & restore</h2><button data-close aria-label="Close">✕</button></div>
+<p id="usage"></p><p>Items and photos stay in this browser. Storage is limited. Clearing site data or running out of space can cause data loss. Keep a backup elsewhere.</p>
+<button class="primary" id="download">Download JSON backup</button><p>Photo backups can be large. Restore replaces the entire list after confirmation.</p><button id="restore">Restore from JSON</button><input id="file" type="file" accept=".json,application/json" hidden><p class="error" role="alert"></p></dialog>
+<dialog id="summary"><div class="row"><h2>Share summary</h2><button data-close aria-label="Close">✕</button></div><p>Includes visible items and notes. Photos excluded.</p><textarea id="text" readonly></textarea><button class="primary" id="send">Share list</button><div class="pair"><button id="copy">Copy text</button><button id="csv">Download CSV</button></div><p class="error" role="alert"></p></dialog>
+<dialog id="zoom"><div class="row"><button id="minus" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button data-close aria-label="Close photo">✕</button></div><div id="pan"><img id="large" alt="Fabric detail"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
